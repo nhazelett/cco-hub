@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CCO Resource Hub — Unofficial Practitioner Resource</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --af-blue: #003087;
+    --af-gold: #C5A028;
+    --af-silver: #8A9BB0;
+    --dark: #0A0D14;
+    --dark-2: #111520;
+    --dark-3: #1A1F2E;
+    --dark-4: #232840;
+    --surface: #1E2336;
+    --text: #E8EBF2;
+    --text-muted: #7A8499;
+    --text-dim: #4A5168;
+    --accent: #C5A028;
+    --accent-dim: rgba(197,160,40,0.15);
+    --accent-glow: rgba(197,160,40,0.08);
+    --blue-bright: #4A7FD4;
+    --red-alert: #C4372A;
+    --green-ok: #2A8C5A;
+    --border: rgba(138,155,176,0.12);
+    --border-accent: rgba(197,160,40,0.3);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--text);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 16px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── GRID TEXTURE ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(197,160,40,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(197,160,40,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(10,13,20,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+
+  .nav-emblem {
+    width: 32px;
+    height: 32px;
+    background: var(--af-blue);
+    border: 1px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 13px;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+
+  .nav-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 0.12em;
+    color: var(--text);
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 4px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 3px;
+    transition: color 0.2s, background 0.2s;
+  }
+
+  .nav-links a:hover {
+    color: var(--accent);
+    background: var(--accent-dim);
+  }
+
+  .nav-cta {
+    background: var(--af-blue) !important;
+    color: var(--accent) !important;
+    border: 1px solid var(--border-accent);
+  }
+
+  /* ── HERO ── */
+  #hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 80px 80px 80px;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 80% 50%, rgba(0,48,135,0.25) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 20% 80%, rgba(197,160,40,0.06) 0%, transparent 60%);
+    z-index: 0;
+  }
+
+  .hero-lines {
+    position: absolute;
+    right: 0; top: 0; bottom: 0;
+    width: 50%;
+    overflow: hidden;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  .hero-lines svg { width: 100%; height: 100%; }
+
+  .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 640px;
+  }
+
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.2s forwards;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 8vw, 96px);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    color: var(--text);
+    margin-bottom: 28px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.4s forwards;
+  }
+
+  h1 .accent { color: var(--accent); }
+  h1 .dim { color: var(--text-muted); }
+
+  .hero-sub {
+    font-size: 17px;
+    line-height: 1.7;
+    color: var(--text-muted);
+    margin-bottom: 44px;
+    max-width: 500px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.6s forwards;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 0.8s forwards;
+  }
+
+  .btn-primary {
+    background: var(--af-blue);
+    border: 1px solid var(--border-accent);
+    color: var(--accent);
+    padding: 14px 28px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .btn-primary:hover {
+    background: rgba(0,48,135,0.8);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(0,48,135,0.4);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 14px 28px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .btn-ghost:hover {
+    border-color: var(--text-muted);
+    color: var(--text);
+    transform: translateY(-2px);
+  }
+
+  .hero-stats {
+    position: absolute;
+    bottom: 60px;
+    right: 80px;
+    display: flex;
+    gap: 40px;
+    opacity: 0;
+    animation: fadeUp 0.8s ease 1s forwards;
+    z-index: 1;
+  }
+
+  .stat {
+    text-align: right;
+  }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+  }
+
+  /* ── ALERT BANNER ── */
+  .alert-bar {
+    background: rgba(196,55,42,0.12);
+    border-top: 1px solid rgba(196,55,42,0.3);
+    border-bottom: 1px solid rgba(196,55,42,0.3);
+    padding: 10px 40px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: #E07060;
+  }
+
+  .alert-tag {
+    background: var(--red-alert);
+    color: white;
+    padding: 2px 8px;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    flex-shrink: 0;
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  .section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .section-label::before,
+  .section-label::after {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--border-accent);
+  }
+
+  h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(36px, 5vw, 56px);
+    letter-spacing: 0.04em;
+    color: var(--text);
+    line-height: 1.05;
+  }
+
+  h3 {
+    font-family: 'Source Serif 4', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  /* ── START HERE ── */
+  #start {
+    padding: 100px 80px;
+    background: linear-gradient(180deg, var(--dark) 0%, var(--dark-2) 100%);
+  }
+
+  .path-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .path-card {
+    background: var(--dark-3);
+    padding: 36px 32px;
+    cursor: pointer;
+    transition: background 0.2s;
+    position: relative;
+    overflow: hidden;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+
+  .path-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s;
+  }
+
+  .path-card:hover { background: var(--dark-4); }
+  .path-card:hover::before { transform: scaleX(1); }
+
+  .path-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 48px;
+    color: var(--text-dim);
+    line-height: 1;
+    margin-bottom: 16px;
+    transition: color 0.2s;
+  }
+
+  .path-card:hover .path-num { color: var(--accent); }
+
+  .path-icon {
+    width: 40px;
+    height: 40px;
+    background: var(--accent-dim);
+    border: 1px solid var(--border-accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    margin-bottom: 20px;
+  }
+
+  .path-card h3 { margin-bottom: 10px; font-size: 18px; }
+
+  .path-card p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  .path-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border: 1px solid;
+    display: inline-block;
+  }
+
+  .tag-new { color: var(--green-ok); border-color: rgba(42,140,90,0.3); background: rgba(42,140,90,0.08); }
+  .tag-req { color: var(--accent); border-color: var(--border-accent); background: var(--accent-dim); }
+  .tag-adv { color: var(--blue-bright); border-color: rgba(74,127,212,0.3); background: rgba(74,127,212,0.08); }
+
+  /* ── RESOURCES GRID ── */
+  #resources {
+    padding: 100px 80px;
+    background: var(--dark-2);
+  }
+
+  .resource-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .resource-card {
+    background: var(--dark-3);
+    border: 1px solid var(--border);
+    padding: 32px;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    position: relative;
+  }
+
+  .resource-card:hover {
+    border-color: var(--border-accent);
+    transform: translateY(-3px);
+  }
+
+  .resource-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+  }
+
+  .resource-icon-box {
+    width: 44px;
+    height: 44px;
+    background: var(--af-blue);
+    border: 1px solid rgba(0,48,135,0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .resource-count {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    color: var(--text-dim);
+    line-height: 1;
+  }
+
+  .resource-card h3 { margin-bottom: 8px; font-size: 17px; }
+
+  .resource-card p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+  .resource-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .rtag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 2px 7px;
+    background: var(--dark-4);
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+  }
+
+  /* ── UPDATES FEED ── */
+  #updates {
+    padding: 100px 80px;
+    background: var(--dark);
+  }
+
+  .updates-layout {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 40px;
+    align-items: start;
+  }
+
+  .feed-item {
+    border-left: 2px solid var(--border);
+    padding: 24px 0 24px 28px;
+    position: relative;
+    transition: border-color 0.2s;
+  }
+
+  .feed-item:hover { border-color: var(--accent); }
+
+  .feed-item::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: var(--text-dim);
+    border-radius: 50%;
+    position: absolute;
+    left: -5px;
+    top: 30px;
+    transition: background 0.2s;
+  }
+
+  .feed-item:hover::before { background: var(--accent); }
+
+  .feed-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    margin-bottom: 8px;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .feed-type {
+    color: var(--accent);
+    border: 1px solid var(--border-accent);
+    padding: 1px 6px;
+  }
+
+  .feed-item h3 {
+    font-size: 16px;
+    font-weight: 400;
+    margin-bottom: 8px;
+    cursor: pointer;
+  }
+
+  .feed-item h3:hover { color: var(--accent); }
+
+  .feed-item p {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .quick-ref {
+    background: var(--dark-3);
+    border: 1px solid var(--border);
+    padding: 28px;
+    position: sticky;
+    top: 80px;
+  }
+
+  .quick-ref-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+    margin-bottom: 20px;
+  }
+
+  .ref-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 13px;
+    transition: color 0.2s;
+  }
+
+  .ref-link:hover { color: var(--accent); }
+
+  .ref-link span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-dim);
+  }
+
+  /* ── TOOLS SECTION ── */
+  #tools {
+    padding: 100px 80px;
+    background: linear-gradient(180deg, var(--dark-2) 0%, var(--dark) 100%);
+  }
+
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  .tool-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 24px;
+    transition: all 0.2s;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+  }
+
+  .tool-card:hover {
+    border-color: var(--accent);
+    background: var(--dark-4);
+  }
+
+  .tool-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+
+  .tool-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--green-ok);
+    border-radius: 50%;
+  }
+
+  .tool-format {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    border: 1px solid var(--border);
+    padding: 2px 6px;
+  }
+
+  .tool-card h3 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .tool-card p {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* ── MASTERY PATH ── */
+  #mastery {
+    padding: 100px 80px;
+    background: var(--dark-2);
+  }
+
+  .mastery-track {
+    display: flex;
+    gap: 0;
+    margin-top: 16px;
+    position: relative;
+  }
+
+  .mastery-track::before {
+    content: '';
+    position: absolute;
+    top: 32px;
+    left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, var(--af-blue), var(--accent), var(--af-blue));
+    z-index: 0;
+  }
+
+  .mastery-step {
+    flex: 1;
+    padding: 0 16px;
+    position: relative;
+    z-index: 1;
+    text-align: center;
+  }
+
+  .mastery-node {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    margin: 0 auto 16px;
+    position: relative;
+    border: 2px solid;
+  }
+
+  .node-1 { background: var(--dark-3); border-color: rgba(42,140,90,0.5); color: var(--green-ok); }
+  .node-2 { background: var(--dark-3); border-color: rgba(197,160,40,0.5); color: var(--accent); }
+  .node-3 { background: var(--dark-3); border-color: rgba(74,127,212,0.5); color: var(--blue-bright); }
+  .node-4 { background: var(--dark-3); border-color: rgba(0,48,135,0.8); color: #6699DD; }
+  .node-5 { background: var(--af-blue); border-color: var(--accent); color: var(--accent); }
+
+  .mastery-step h3 { font-size: 14px; margin-bottom: 6px; }
+  .mastery-step p { font-size: 12px; color: var(--text-muted); line-height: 1.5; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    border-top: 1px solid var(--border);
+    padding: 60px 80px 40px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 48px;
+  }
+
+  .footer-brand p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin-top: 12px;
+    max-width: 260px;
+  }
+
+  .footer-col h4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+  }
+
+  .footer-col a {
+    display: block;
+    font-size: 13px;
+    color: var(--text-muted);
+    text-decoration: none;
+    padding: 4px 0;
+    transition: color 0.2s;
+  }
+
+  .footer-col a:hover { color: var(--text); }
+
+  .footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--text-dim);
+  }
+
+  .footer-caveat {
+    font-size: 10px;
+    color: var(--text-dim);
+    font-family: 'JetBrains Mono', monospace;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── SEARCH BAR ── */
+  .search-wrap {
+    position: relative;
+    margin-bottom: 40px;
+  }
+
+  .search-input {
+    width: 100%;
+    background: var(--dark-3);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 14px 50px 14px 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .search-input::placeholder { color: var(--text-dim); }
+  .search-input:focus { border-color: var(--accent); }
+
+  .search-icon {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-dim);
+    font-size: 16px;
+  }
+
+  /* ── UTILITY ── */
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    #hero { padding: 100px 24px 80px; }
+    .hero-stats { right: 24px; gap: 20px; }
+    #start, #resources, #updates, #tools, #mastery { padding: 80px 24px; }
+    .path-grid { grid-template-columns: 1fr; }
+    .resource-grid { grid-template-columns: 1fr; }
+    .updates-layout { grid-template-columns: 1fr; }
+    .tools-grid { grid-template-columns: 1fr 1fr; }
+    .mastery-track { flex-direction: column; gap: 24px; }
+    .mastery-track::before { display: none; }
+    footer { padding: 40px 24px; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">
+    <div class="nav-emblem">AF</div>
+    <span class="nav-title">CCO Resource Hub</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#start">Start Here</a></li>
+    <li><a href="#resources">Resources</a></li>
+    <li><a href="#updates">Updates</a></li>
+    <li><a href="#tools">Tools</a></li>
+    <li><a href="#mastery">Mastery</a></li>
+    <li><a href="#" class="nav-cta">Search</a></li>
+  </ul>
+</nav>
+
+<!-- DISCLAIMER BANNER -->
+<div style="background:rgba(197,160,40,0.08);border-bottom:1px solid rgba(197,160,40,0.2);padding:10px 40px;display:flex;align-items:center;gap:14px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.07em;color:#A89040;position:relative;z-index:99;margin-top:60px;">
+  <span style="background:rgba(197,160,40,0.2);border:1px solid rgba(197,160,40,0.4);padding:2px 8px;font-size:9px;letter-spacing:0.15em;text-transform:uppercase;flex-shrink:0;color:#C5A028;">Unofficial Resource</span>
+  This site is an independent, community-built resource. It is NOT affiliated with, endorsed by, or sponsored by the United States Air Force, Department of Defense, or any government agency. Content does not constitute legal advice — always consult your SJA.
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines">
+    <svg viewBox="0 0 500 800" preserveAspectRatio="xMidYMid slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <line x1="100" y1="0" x2="100" y2="800" stroke="rgba(197,160,40,0.08)" stroke-width="1"/>
+      <line x1="200" y1="0" x2="200" y2="800" stroke="rgba(197,160,40,0.05)" stroke-width="1"/>
+      <line x1="300" y1="0" x2="300" y2="800" stroke="rgba(197,160,40,0.08)" stroke-width="1"/>
+      <line x1="400" y1="0" x2="400" y2="800" stroke="rgba(197,160,40,0.05)" stroke-width="1"/>
+      <line x1="0" y1="150" x2="500" y2="150" stroke="rgba(197,160,40,0.05)" stroke-width="1"/>
+      <line x1="0" y1="300" x2="500" y2="300" stroke="rgba(197,160,40,0.08)" stroke-width="1"/>
+      <line x1="0" y1="450" x2="500" y2="450" stroke="rgba(197,160,40,0.05)" stroke-width="1"/>
+      <line x1="0" y1="600" x2="500" y2="600" stroke="rgba(197,160,40,0.08)" stroke-width="1"/>
+      <circle cx="250" cy="400" r="180" stroke="rgba(0,48,135,0.25)" stroke-width="1"/>
+      <circle cx="250" cy="400" r="260" stroke="rgba(0,48,135,0.12)" stroke-width="1"/>
+      <circle cx="250" cy="400" r="340" stroke="rgba(0,48,135,0.06)" stroke-width="1"/>
+      <text x="250" y="408" text-anchor="middle" fill="rgba(197,160,40,0.2)" font-family="Georgia" font-size="120" font-style="italic">CCO</text>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Unofficial · Community Built · Practitioner Resource</div>
+    <h1>Built by<br><span class="accent">CCOs</span><br><span class="dim">for CCOs.</span></h1>
+    <p class="hero-sub">
+      An unofficial, practitioner-built resource for Contingency Contracting Officers.
+      Not affiliated with or endorsed by the U.S. Air Force or Department of Defense.
+      From day-one fundamentals to advanced operational mastery — everything in one place.
+    </p>
+    <div class="hero-actions">
+      <a href="#start" class="btn-primary">▶ &nbsp;Start Here</a>
+      <a href="#resources" class="btn-ghost">Browse Resources →</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">47</div>
+      <div class="stat-label">Guides &amp; Tools</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">120+</div>
+      <div class="stat-label">GAO Cases</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">24h</div>
+      <div class="stat-label">Auto-Updated</div>
+    </div>
+  </div>
+</section>
+
+<!-- ALERT BAR -->
+<div class="alert-bar">
+  <span class="alert-tag">New</span>
+  FAR Case 2025-001 — Class Deviation for Humanitarian Relief Procurement updated 14 Mar 2025 · 
+  <a href="#updates" style="color: #E07060; text-decoration: underline;">View in Updates →</a>
+</div>
+
+<!-- START HERE -->
+<section id="start">
+  <div class="section-header">
+    <div class="section-label">Where do you begin?</div>
+    <h2>Choose Your Path</h2>
+  </div>
+
+  <div class="path-grid">
+    <a href="#" class="path-card">
+      <div class="path-num">01</div>
+      <div class="path-icon">📋</div>
+      <h3>I'm brand new to contingency contracting</h3>
+      <p>Start with the fundamentals: your role, your authority, and the key regulations you need to know before you deploy.</p>
+      <span class="path-tag tag-new">Start here</span>
+    </a>
+    <a href="#" class="path-card">
+      <div class="path-num">02</div>
+      <div class="path-icon">⚡</div>
+      <h3>I'm deploying soon and need a quick reference</h3>
+      <p>Pre-deployment checklist, simplified acquisition procedures, and the most common contract actions you'll execute downrange.</p>
+      <span class="path-tag tag-req">Deployment prep</span>
+    </a>
+    <a href="#" class="path-card">
+      <div class="path-num">03</div>
+      <div class="path-icon">🎯</div>
+      <h3>I want to master advanced contingency contracting</h3>
+      <p>Interagency contracting, foreign vendor considerations, legal findings, and lessons learned from real operations.</p>
+      <span class="path-tag tag-adv">Advanced</span>
+    </a>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- RESOURCES -->
+<section id="resources">
+  <div class="section-header">
+    <div class="section-label">The Library</div>
+    <h2>Training Resources</h2>
+  </div>
+
+  <div class="search-wrap">
+    <input class="search-input" type="text" placeholder="Search regulations, cases, guides...">
+    <span class="search-icon">⌕</span>
+  </div>
+
+  <div class="resource-grid">
+    <a href="#" class="resource-card">
+      <div class="resource-card-header">
+        <div class="resource-icon-box">📖</div>
+        <div class="resource-count">6</div>
+      </div>
+      <h3>Regulations &amp; Policy</h3>
+      <p>Plain-language summaries of the FAR, DFARS, and AFARS. Know what applies in contingency environments and when special authorities kick in.</p>
+      <div class="resource-tags">
+        <span class="rtag">FAR</span>
+        <span class="rtag">DFARS</span>
+        <span class="rtag">AFARS</span>
+        <span class="rtag">Class Deviations</span>
+      </div>
+    </a>
+
+    <a href="#" class="resource-card">
+      <div class="resource-card-header">
+        <div class="resource-icon-box">⚖️</div>
+        <div class="resource-count">120+</div>
+      </div>
+      <h3>Legal Findings &amp; GAO Cases</h3>
+      <p>Searchable archive of GAO protest decisions and ASBCA rulings relevant to contingency contracting, auto-summarized and tagged by issue type.</p>
+      <div class="resource-tags">
+        <span class="rtag">GAO Protests</span>
+        <span class="rtag">ASBCA</span>
+        <span class="rtag">COFC</span>
+        <span class="rtag">Auto-Updated</span>
+      </div>
+    </a>
+
+    <a href="#" class="resource-card">
+      <div class="resource-card-header">
+        <div class="resource-icon-box">🎓</div>
+        <div class="resource-count">24</div>
+      </div>
+      <h3>Guides &amp; How-Tos</h3>
+      <p>Step-by-step guides for every major contracting action: pre-award planning, source selection, award, modifications, and closeout.</p>
+      <div class="resource-tags">
+        <span class="rtag">Pre-Award</span>
+        <span class="rtag">Award</span>
+        <span class="rtag">Mods</span>
+        <span class="rtag">Closeout</span>
+      </div>
+    </a>
+
+    <a href="#" class="resource-card">
+      <div class="resource-card-header">
+        <div class="resource-icon-box">🌍</div>
+        <div class="resource-count">8</div>
+      </div>
+      <h3>Lessons Learned</h3>
+      <p>Real-world insights from OIF, OEF, HADR operations, and recent deployments. What went right, what went wrong, and what you need to know.</p>
+      <div class="resource-tags">
+        <span class="rtag">OIF/OEF</span>
+        <span class="rtag">HADR</span>
+        <span class="rtag">Fraud Indicators</span>
+        <span class="rtag">Case Studies</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- UPDATES FEED -->
+<section id="updates">
+  <div class="updates-layout">
+    <div>
+      <div class="section-header" style="text-align:left; margin-bottom:40px;">
+        <div class="section-label" style="justify-content:flex-start;">
+          <span style="width:40px;height:1px;background:var(--border-accent);display:block;"></span>
+          Live Feed
+        </div>
+        <h2>Recent Updates</h2>
+      </div>
+
+      <div class="feed-item">
+        <div class="feed-meta">
+          <span class="feed-type">FAR Update</span>
+          14 Mar 2025
+        </div>
+        <h3>FAR Class Deviation — Humanitarian Relief Procurement Thresholds Raised</h3>
+        <p>Micro-purchase and simplified acquisition thresholds adjusted for HADR operations. Effective immediately for qualifying contingency designations.</p>
+      </div>
+
+      <div class="feed-item">
+        <div class="feed-meta">
+          <span class="feed-type">GAO Decision</span>
+          08 Mar 2025
+        </div>
+        <h3>GAO B-423001 — Agency's Use of Brand Name J&amp;A Upheld in Contingency</h3>
+        <p>GAO sustained agency's determination that brand-name specification was essential to the government's requirements during humanitarian operations.</p>
+      </div>
+
+      <div class="feed-item">
+        <div class="feed-meta">
+          <span class="feed-type">DFARS</span>
+          28 Feb 2025
+        </div>
+        <h3>DFARS 252.225 — Revised Guidance on Local Vendor Preference in CENTCOM AOR</h3>
+        <p>Updated restrictions and procedures for acquiring supplies and services from vendors in designated conflict zones. Review before next deployment cycle.</p>
+      </div>
+
+      <div class="feed-item">
+        <div class="feed-meta">
+          <span class="feed-type">Training</span>
+          20 Feb 2025
+        </div>
+        <h3>New Guide Added: T&amp;M Contracts in Contingency Environments</h3>
+        <p>Comprehensive walkthrough of when T&amp;M is appropriate downrange, surveillance requirements, and how to protect the government's interests at every phase.</p>
+      </div>
+
+      <div class="feed-item">
+        <div class="feed-meta">
+          <span class="feed-type">GAO Decision</span>
+          11 Feb 2025
+        </div>
+        <h3>GAO B-422845 — Oral Solicitation Protest Dismissed; Procedures Upheld</h3>
+        <p>Decision reinforces that oral solicitations under SAP are permissible in contingency environments when properly documented. Key takeaways for CCOs summarized.</p>
+      </div>
+    </div>
+
+    <!-- QUICK REFERENCE SIDEBAR -->
+    <div>
+      <div class="quick-ref">
+        <div class="quick-ref-title">⚡ Quick Reference</div>
+
+        <a href="#" class="ref-link">SAM.gov <span>Registration & Awards</span></a>
+        <a href="#" class="ref-link">PIEE <span>Procurement Portal</span></a>
+        <a href="#" class="ref-link">FPDS-NG <span>Contract Data</span></a>
+        <a href="#" class="ref-link">acquisition.gov <span>FAR / DFARS</span></a>
+        <a href="#" class="ref-link">DAU iCatalog <span>Training</span></a>
+        <a href="#" class="ref-link">AFMC Legal <span>Contracting Legal</span></a>
+        <a href="#" class="ref-link">DCAA <span>Audit Agency</span></a>
+
+        <div style="margin-top:24px; padding-top:20px; border-top:1px solid var(--border);">
+          <div class="quick-ref-title" style="margin-bottom:12px;">📞 Who to Call Downrange</div>
+          <p style="font-size:12px; color:var(--text-muted); line-height:1.7;">
+            Theater Contracting Command<br>
+            Staff Judge Advocate<br>
+            DCMA Field Office<br>
+            Finance / DFAS Support<br>
+            IG Hotline (fraud reporting)
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TOOLS -->
+<section id="tools">
+  <div class="section-header">
+    <div class="section-label">Downloadable Toolkit</div>
+    <h2>Tools &amp; Templates</h2>
+  </div>
+
+  <div class="tools-grid">
+    <a href="#" class="tool-card">
+      <div class="tool-card-top">
+        <div class="tool-dot"></div>
+        <span class="tool-format">XLSX</span>
+      </div>
+      <h3>Pre-Deployment Checklist</h3>
+      <p>Everything you need to verify before boots hit the ground. Warrant, appointment letters, system access, and more.</p>
+    </a>
+    <a href="#" class="tool-card">
+      <div class="tool-card-top">
+        <div class="tool-dot"></div>
+        <span class="tool-format">DOCX</span>
+      </div>
+      <h3>IGCE Worksheet</h3>
+      <p>Independent Government Cost Estimate template with built-in formulas for common contingency services.</p>
+    </a>
+    <a href="#" class="tool-card">
+      <div class="tool-card-top">
+        <div class="tool-dot"></div>
+        <span class="tool-format">DOCX</span>
+      </div>
+      <h3>J&amp;A Template — Urgency</h3>
+      <p>Justification & Approval template for unusual and compelling urgency. Pre-populated with regulatory citations.</p>
+    </a>
+    <a href="#" class="tool-card">
+      <div class="tool-card-top">
+        <div class="tool-dot"></div>
+        <span class="tool-format">DOCX</span>
+      </div>
+      <h3>Market Research Report</h3>
+      <p>Structured template for documenting market research in contingency environments where traditional methods aren't feasible.</p>
+    </a>
+    <a href="#" class="tool-card">
+      <div class="tool-card-top">
+        <div class="tool-dot"></div>
+        <span class="tool-format">PDF</span>
+      </div>
+      <h3>Contract Type Decision Matrix</h3>
+      <p>Quick-reference guide for selecting the right contract type based on risk, period of performance, and requirement clarity.</p>
+    </a>
+    <a href="#" class="tool-card">
+      <div class="tool-card-top">
+        <div class="tool-dot"></div>
+        <span class="tool-format">DOCX</span>
+      </div>
+      <h3>Oral Solicitation Record</h3>
+      <p>Required documentation template for oral solicitations under SAP. Covers all FAR 13.106 requirements.</p>
+    </a>
+  </div>
+</section>
+
+<!-- MASTERY PATH -->
+<section id="mastery">
+  <div class="section-header">
+    <div class="section-label">Your Development Journey</div>
+    <h2>The Path to Mastery</h2>
+  </div>
+
+  <div class="mastery-track">
+    <div class="mastery-step">
+      <div class="mastery-node node-1">1</div>
+      <h3>Foundations</h3>
+      <p>Role, authority, ethics, key regs</p>
+    </div>
+    <div class="mastery-step">
+      <div class="mastery-node node-2">2</div>
+      <h3>Core Skills</h3>
+      <p>SAP, contract types, market research</p>
+    </div>
+    <div class="mastery-step">
+      <div class="mastery-node node-3">3</div>
+      <h3>Field Ready</h3>
+      <p>Award, mods, closeout, surveillance</p>
+    </div>
+    <div class="mastery-step">
+      <div class="mastery-node node-4">4</div>
+      <h3>Advanced Ops</h3>
+      <p>Interagency, foreign vendors, legal</p>
+    </div>
+    <div class="mastery-step">
+      <div class="mastery-node node-5">5</div>
+      <h3>Expert CCO</h3>
+      <p>Lead, mentor, shape the mission</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:8px;">
+        <div class="nav-emblem">AF</div>
+        <span style="font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:0.1em;">CCO Resource Hub</span>
+      </div>
+      <p>An independent, community-built resource for Contingency Contracting Officers. Not affiliated with, endorsed by, or sponsored by the U.S. Air Force or Department of Defense.</p>
+      <p style="margin-top:10px; font-family:'JetBrains Mono',monospace; font-size:10px; color:var(--red-alert); letter-spacing:0.08em; border:1px solid rgba(196,55,42,0.3); padding:6px 10px; display:inline-block;">⚠ NOT AN OFFICIAL GOVERNMENT PUBLICATION</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Learn</h4>
+      <a href="#">Getting Started</a>
+      <a href="#">Regulations</a>
+      <a href="#">Training Guides</a>
+      <a href="#">Lessons Learned</a>
+      <a href="#">Glossary</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>Resources</h4>
+      <a href="#">GAO Case Archive</a>
+      <a href="#">Legal Findings</a>
+      <a href="#">Tools &amp; Templates</a>
+      <a href="#">Quick Reference</a>
+      <a href="#">External Links</a>
+    </div>
+
+    <div class="footer-col">
+      <h4>About</h4>
+      <a href="#">About This Site</a>
+      <a href="#">Contribute</a>
+      <a href="#">Report an Error</a>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2025 CCO Resource Hub · Independent Community Resource · Not affiliated with the U.S. Air Force or DoD</span>
+    <span class="footer-caveat">Content does not constitute legal advice. Always consult your SJA.</span>
+  </div>
+</footer>
+
+</body>
+</html>
